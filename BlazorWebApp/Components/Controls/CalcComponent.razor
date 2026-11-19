@@ -1,0 +1,54 @@
+﻿@using Microsoft.AspNetCore.Components.Rendering
+@rendermode InteractiveServer
+
+<h3>Calculator</h3>
+<div>
+    <label for="input1">input 1</label>
+    <input type="number" id="input1" name="input1" @bind="input1"><br><br>
+    <label for="input2">input 2</label>
+    <input type="number" id="input2" name="input2" @bind="input2"><br><br>
+    <button type="button" class="theme-primary btn-solid btn-styled" @onclick="add">
+        +
+    </button>
+    <button type="button" class="theme-primary btn-solid btn-styled" @onclick="subtract">
+        -
+    </button>
+    <button type="button" class="theme-primary btn-solid btn-styled" @onclick="divide">
+        /
+    </button>
+    <button type="button" class="theme-primary btn-solid btn-styled" @onclick="multiply">
+        *
+    </button>
+    <p>
+        @sum
+    </p>
+    <p style="color: red">@errorMsg</p>
+</div>
+
+@code {
+
+    private double input1 { get; set; }
+    private double input2 { get; set; }
+    private double sum;
+
+    private string errorMsg = "";
+
+    private void add() => sum = input1 + input2;
+    private void subtract() => sum = input1 - input2;
+    private void divide()
+    {
+
+        if (input2 == 0)
+        {
+            errorMsg= "du kan ikke dividere med 0";
+            return;
+        }
+        errorMsg = "";
+        sum = input1 / input2; 
+
+
+
+    }
+    private void multiply() => sum = input1 * input2;
+
+}

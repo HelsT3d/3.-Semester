@@ -1,0 +1,64 @@
+﻿@page "/AddRecipe"
+@inject IRecipeRepository RecipeRepo
+@inject NavigationManager NavigationManager
+
+<PageTitle>Add Recipe</PageTitle>
+
+
+<div>
+    <p>
+        <EditForm Model="Recipe" enctype="multipart/form-data" FormName="formRecipe" OnValidSubmit="Submit">
+            <DataAnnotationsValidator></DataAnnotationsValidator>
+            <ValidationSummary></ValidationSummary>
+            <p>Recipe name</p>
+            <InputText @bind-Value="Recipe.Name"> </InputText>
+            <p>Recipe Description</p>
+            <InputText @bind-Value="Recipe.Description"> </InputText>
+            <p>Recipe Ingredients</p>
+            <InputText @bind-Value="Recipe.Ingredient"> </InputText>
+            <p>Recipe Category</p>
+            <InputSelect @bind-Value="Recipe.Category">
+                @foreach (var category in Enum.GetValues<RecipeCategory>())
+                {
+                    <option value="@category">@category</option>
+                }
+            </InputSelect>
+            <p>Recipe Instruction</p>
+            <InputText @bind-Value="Recipe.Instruction"> </InputText>
+            <p>Recipe Serving</p>
+            <InputNumber @bind-Value="Recipe.Serving"> </InputNumber>
+            <p>Recipe Recipe Image</p>
+         
+            <InputFile name="Recipe.RecipeImg" class="form-control"  @bind-Value="Recipe.RecipeImg"> </InputFile>
+            <p>Recipe Time Estimat</p>
+            <InputNumber  @bind-Value="Recipe.TimeEstimat"> </InputNumber>
+            <br />
+            <br />
+            <div>
+                <button class="btn btn-primary" type="submit">Update</button>
+         
+            </div>
+        </EditForm>
+    </p>
+</div>
+
+
+@code {
+    [SupplyParameterFromForm (FormName="formRecipe")]
+    public Recipe Recipe { get; set; } = new Recipe();
+    
+
+    private async Task Submit()
+    {
+        if(Recipe != null)
+        {
+            await RecipeRepo.AddAsync(Recipe);
+            NavigationManager.NavigateTo("/");
+
+        }
+
+    }
+    
+  
+
+}

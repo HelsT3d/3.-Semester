@@ -1,0 +1,39 @@
+﻿<h3>ColorPicker</h3>
+<div class="color-picker-container">
+    <label for="colorPicker">Vælg farve</label>
+
+    <div class="color-picker-wrapper">
+        <form>
+            <input type="color"
+                   id="colorPicker"
+                   @bind="selectedColor"
+                   @bind:event="onchange"
+                   @bind:after="NotifyParent"/>
+
+            <input type="text"
+                   value="@selectedColor"
+                   
+                   />
+
+        </form>
+
+        <div class="color-preview"
+             style="background-color: @selectedColor;">
+        </div>
+    </div>
+</div>
+
+
+@code {
+
+    
+    private string selectedColor;
+    [Parameter, EditorRequired]
+    public EventCallback<string> OnColorChanged { get; set; }
+
+    public async Task NotifyParent()
+    {
+        await OnColorChanged.InvokeAsync(selectedColor);
+    }
+
+}

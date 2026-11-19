@@ -1,0 +1,283 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Systemudviklingens landkort</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: et topografisk kort. Overbygning (metode) øverst, de 8 fokusområder som en rute i midten,
+   projektstyring som en tværgående vej, og procesmodellerne placeret i et usikkerhed × kompleksitet-terræn. */
+:root{
+  --paper:#eef2ec; --paper-2:#e2e9e1; --ink:#1d2b33; --muted:#55666b; --line:#c3cfc5;
+  --route:#c4772b; --sea:#2f6e7a; --land:#6f8f4e; --hill:#9a6a3c; --card:#f8faf6;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#141c1f; --paper-2:#1b2529; --ink:#e3ebe6; --muted:#9aaaa9; --line:#2f3d41;
+  --route:#e39a52; --sea:#6fb3bf; --land:#9fbf7c; --hill:#d39b68; --card:#1a2327; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#141c1f; --paper-2:#1b2529; --ink:#e3ebe6; --muted:#9aaaa9; --line:#2f3d41;
+  --route:#e39a52; --sea:#6fb3bf; --land:#9fbf7c; --hill:#d39b68; --card:#1a2327; color-scheme:dark}
+
+body{background:var(--paper);color:var(--ink);font:16px/1.5 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));padding-block:28px 56px;
+  background-image:repeating-radial-gradient(circle at 85% 8%, transparent 0 38px, color-mix(in srgb,var(--line) 55%, transparent) 38px 39px);
+  background-attachment:fixed}
+.wrap{max-width:1180px;margin:0 auto;display:grid;gap:40px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+.label{font:500 11.5px/1.3 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+p{margin:0}
+.lead{max-width:68ch;color:var(--muted)}
+
+header{display:grid;gap:10px}
+header h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;letter-spacing:-.02em}
+header h1 span{color:var(--route)}
+
+/* Legend */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* Section shells */
+section{display:grid;gap:16px}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.sechead h2{font-size:clamp(1.35rem,2.6vw,1.8rem);font-weight:700}
+
+/* Metode-anatomi */
+.method{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr);gap:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.method .def{display:grid;gap:10px;align-content:start}
+.method .def h3{font-size:1.25rem}
+.eq{font:600 15px/1.6 var(--body)}
+.eq b{color:var(--sea)}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.part{border-top:3px solid var(--sea);padding-top:8px;display:grid;gap:4px;min-width:0}
+.part h4{margin:0;font:700 15px/1.3 var(--body)}
+.part p{font-size:14.5px;color:var(--muted)}
+.part.pm{border-color:var(--route)}
+
+/* Terræn: usikkerhed × kompleksitet */
+.terrain{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+.grid4wrap{display:grid;grid-template-columns:28px minmax(0,1fr);grid-template-rows:auto 26px;gap:6px}
+.yaxis{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;align-self:center}
+.xaxis{grid-column:2;text-align:center;align-self:center}
+.grid4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:6px}
+.q{border-radius:10px;padding:14px;display:grid;gap:6px;align-content:start;min-width:0;border:1px solid var(--line)}
+.q h4{margin:0;font:700 14.5px/1.3 var(--body)}
+.q p{font-size:14px;color:var(--muted)}
+.q .models{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font:500 11.5px/1 var(--mono);padding:5px 7px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.q1{background:color-mix(in srgb,var(--land) 10%,var(--card));color:var(--ink)}
+.q2{background:color-mix(in srgb,var(--sea) 14%,var(--card))}
+.q3{background:color-mix(in srgb,var(--route) 12%,var(--card))}
+.q4{background:color-mix(in srgb,var(--hill) 20%,var(--card))}
+.q1 .chip{color:var(--land)} .q2 .chip{color:var(--sea)} .q3 .chip{color:var(--route)} .q4 .chip{color:var(--hill)}
+.explain{display:grid;gap:14px}
+.explain div{display:grid;gap:4px}
+.explain h4{margin:0;font:700 15px/1.3 var(--body)}
+.explain p{font-size:14.5px;color:var(--muted)}
+.explain .k{color:var(--sea)} .explain .u{color:var(--route)}
+
+/* Ruten: 8 fokusområder */
+.route{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 16px;counter-reset:st}
+.route::before{content:"";position:absolute;left:4%;right:4%;top:22px;border-top:3px dashed var(--route);opacity:.55}
+.route .row2{display:contents}
+.st{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:46px 14px 14px;display:grid;gap:8px;align-content:start;min-width:0}
+.st::before{counter-increment:st;content:counter(st);position:absolute;top:8px;left:14px;width:28px;height:28px;border-radius:50%;
+  background:var(--route);color:var(--paper);font:700 14px/28px var(--display);text-align:center}
+.st .ch{position:absolute;top:13px;right:12px}
+.st h3{font-size:1.06rem}
+.st .why{font-size:14px;color:var(--muted)}
+.tt{display:grid;gap:3px}
+.tt .label{font-size:10.5px}
+.tt ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px}
+.tt li{font-size:13px;line-height:1.25;padding:3px 7px;border-radius:6px;background:var(--paper-2)}
+.tt.tool li{background:transparent;border:1px dashed var(--line)}
+.note{font-size:14px;color:var(--muted);max-width:80ch}
+.note b{color:var(--ink)}
+
+/* Projektstyring: tværgående vej */
+.cross{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.road{border-radius:12px;padding:16px;background:repeating-linear-gradient(90deg,var(--sea) 0 18px,transparent 18px 30px) top/100% 3px no-repeat, var(--card);border:1px solid var(--line);display:grid;gap:8px;align-content:start;min-width:0}
+.road h3{font-size:1.05rem}
+.road p{font-size:14px;color:var(--muted)}
+
+/* Procesmodeller og ruten */
+.tracks{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.tracks table{border-collapse:collapse;width:100%;min-width:760px}
+.tracks th,.tracks td{padding:10px 10px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line)}
+.tracks tr:last-child td{border-bottom:0}
+.tracks thead th{font:500 10.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tracks td:first-child{width:23%}
+.tracks td:first-child b{display:block;font:700 15px/1.25 var(--body)}
+.tracks td:first-child span{font-size:13px;color:var(--muted)}
+.bar{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
+.bar i{height:14px;border-radius:3px;background:var(--paper-2)}
+.bar i.on{background:var(--route)}
+.bar i.on2{background:color-mix(in srgb,var(--route) 55%,var(--paper-2))}
+.bar i.on3{background:color-mix(in srgb,var(--route) 28%,var(--paper-2))}
+.bars{display:grid;gap:3px}
+.tracks td:last-child{font-size:13.5px;color:var(--muted);width:27%}
+
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+
+@media (max-width:900px){
+  .method,.terrain{grid-template-columns:1fr}
+  .route{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .route::before{display:none}
+}
+@media (max-width:520px){
+  .route{grid-template-columns:1fr}
+  .grid4{grid-template-columns:1fr}
+  .grid4wrap{grid-template-columns:1fr}
+  .yaxis{writing-mode:horizontal-tb;transform:none;text-align:left}
+  .xaxis{grid-column:1;text-align:left}
+}
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="label">Systemudvikling 2 · 3. semester · Overbliksskort</span>
+  <h1>Systemudviklingens <span>landkort</span></h1>
+  <p class="lead">Situationen (usikkerhed og kompleksitet) afgør valget af procesmodel og systemudviklingsmetode. Metoden bestemmer, hvordan man bevæger sig gennem de 8 fokusområder, og hvilke teknikker og værktøjer man bruger undervejs. Projektstyring holder hele rejsen på sporet.</p>
+  <div class="legend">
+    <span><i style="background:var(--sea)"></i>Metode og styring</span>
+    <span><i style="background:var(--route)"></i>Fokusområder (ruten)</span>
+    <span><i style="background:var(--paper-2)"></i>Teknik = hvordan</span>
+    <span><i style="border:1px dashed var(--muted)"></i>Værktøj = med hvad</span>
+  </div>
+</header>
+
+<!-- 1. Metoden -->
+<section>
+  <div class="sechead"><span class="label">Overbygning</span><h2>Systemudviklingsmetoden</h2></div>
+  <div class="method">
+    <div class="def">
+      <h3>En metode er opskriften på hele udviklingsforløbet</h3>
+      <p class="eq">Metode = <b>procesmodel</b> + <b>teknikker</b> + <b>værktøjer</b> + <b>principper for organisering</b>, set gennem et bestemt <b>perspektiv</b> og til et <b>anvendelsesområde</b>.</p>
+      <p class="note">Metoden vælges og tilpasses situationsbestemt til det konkrete projekt. Den påvirker kvaliteten af både produkt og proces.</p>
+    </div>
+    <div class="parts">
+      <div class="part pm"><h4>Procesmodel</h4><p>Rækkefølgen og rytmen: hvornår og hvor ofte fokusområderne gennemløbes. Prædiktiv eller adaptiv.</p></div>
+      <div class="part"><h4>Teknikker</h4><p>Fremgangsmåder til en bestemt opgave, fx use cases, MoSCoW, parprogrammering, unit test.</p></div>
+      <div class="part"><h4>Værktøjer</h4><p>Hjælpemidler der understøtter teknikkerne, fx UML, Git, IDE, Gantt-kort, Scrum-board.</p></div>
+      <div class="part"><h4>Principper og organisering</h4><p>Roller, team og samarbejde, fx Scrum master, product owner, kunden tæt på.</p></div>
+      <div class="part"><h4>Perspektiv</h4><p>Grundsynet bag metoden, fx "planlæg alt først" eller "lær af feedback undervejs".</p></div>
+      <div class="part"><h4>Anvendelsesområde</h4><p>Hvilke projekter metoden passer til: størrelse, krav, team og risiko.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Terræn -->
+<section>
+  <div class="sechead"><span class="label">Terrænet</span><h2>Usikkerhed og kompleksitet styrer valget</h2></div>
+  <div class="terrain">
+    <div class="grid4wrap">
+      <span class="label yaxis">Usikkerhed →</span>
+      <div class="grid4">
+        <div class="q q3"><h4>Høj usikkerhed · lav kompleksitet</h4><p>Uklare krav, overskuelig opgave. Eksperimentér hurtigt med kunden.</p><div class="models"><span class="chip">Prototyping</span><span class="chip">RAD</span><span class="chip">Scrum</span><span class="chip">XP</span><span class="chip">Kanban</span></div></div>
+        <div class="q q4"><h4>Høj usikkerhed · høj kompleksitet</h4><p>Det svære hjørne. Kombinér struktur med iterationer og risikostyring.</p><div class="models"><span class="chip">Spiral</span><span class="chip">Unified Process</span><span class="chip">DAD</span><span class="chip">DSDM</span></div></div>
+        <div class="q q1"><h4>Lav usikkerhed · lav kompleksitet</h4><p>Kendt problem, lille system. Let proces, lidt dokumentation.</p><div class="models"><span class="chip">Vandfald (let)</span><span class="chip">Kanban</span></div></div>
+        <div class="q q2"><h4>Lav usikkerhed · høj kompleksitet</h4><p>Stabile krav, stort system. Analysér, opdel og planlæg grundigt.</p><div class="models"><span class="chip">Vandfald</span><span class="chip">V-model</span><span class="chip">Inkr. vandfald</span><span class="chip">Sashimi</span></div></div>
+      </div>
+      <span class="label xaxis">Kompleksitet →</span>
+    </div>
+    <div class="explain">
+      <div><h4 class="k">Kompleksitet</h4><p>For meget information og for mange afhængigheder. Håndteres <b>analytisk</b>: opdeling, modeller, specifikation og planlægning.</p></div>
+      <div><h4 class="u">Usikkerhed</h4><p>For lidt pålidelig information, krav der ændrer sig. Håndteres <b>eksperimenterende</b>: prototyper, korte iterationer og feedback.</p></div>
+      <div><h4>Prædiktiv ↔ adaptiv</h4><p>Stephens deler procesmodellerne i prædiktive (planlæg først, kap. 17), iterative (kap. 18) og RAD/agile (kap. 19). Jo større usikkerheden er, jo mere adaptiv bør processen være.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Ruten -->
+<section>
+  <div class="sechead"><span class="label">Ruten · Stephens kap. 1</span><h2>De 8 fokusområder med teknikker og værktøjer</h2></div>
+  <p class="note">Stephens kalder dem <b>opgaver</b>, ikke faser: alle projekter skal håndtere dem, men procesmodellen bestemmer rækkefølge og hyppighed.</p>
+  <div class="route">
+    <article class="st"><span class="label ch">Kap. 5</span><h3>Kravindsamling</h3><p class="why">Hvad skal systemet kunne, og for hvem?</p>
+      <div class="tt"><span class="label">Teknikker</span><ul><li>Interviews</li><li>Brainstorm</li><li>Observation</li><li>Use cases</li><li>User stories</li><li>MoSCoW</li><li>FURPS+</li><li>Validering og verifikation</li></ul></div>
+      <div class="tt tool"><span class="label">Værktøjer</span><ul><li>Kravspecifikation</li><li>Use case-diagram</li><li>Domænemodel</li><li>Product backlog</li><li>Wireframes</li></ul></div></article>
+
+    <article class="st"><span class="label ch">Kap. 6, 8, 9</span><h3>High-level design</h3><p class="why">Den overordnede arkitektur og de store byggeklodser.</p>
+      <div class="tt"><span class="label">Teknikker</span><ul><li>Arkitekturvalg (klient/server, multi-tier, SOA, event-drevet)</li><li>Datadesign</li><li>Eksterne grænseflader</li><li>Sikkerhedsdesign</li><li>UX-design</li></ul></div>
+      <div class="tt tool"><span class="label">Værktøjer</span><ul><li>Arkitektur- og komponentdiagram</li><li>Deploymentdiagram</li><li>Mockups</li></ul></div></article>
+
+    <article class="st"><span class="label ch">Kap. 7</span><h3>Low-level design</h3><p class="why">Hvordan hver del bygges i detaljer.</p>
+      <div class="tt"><span class="label">Teknikker</span><ul><li>OO-design</li><li>Designmønstre</li><li>Normalisering</li><li>Systemoperations&shy;kontrakter</li></ul></div>
+      <div class="tt tool"><span class="label">Værktøjer</span><ul><li>UML klassediagram (DCD)</li><li>Sekvensdiagram</li><li>ER-diagram</li></ul></div></article>
+
+    <article class="st"><span class="label ch">Kap. 10–12</span><h3>Udvikling</h3><p class="why">Designet omsættes til kode.</p>
+      <div class="tt"><span class="label">Teknikker</span><ul><li>Kodestandarder</li><li>Parprogrammering</li><li>Code review</li><li>Refaktorering</li><li>Defensiv programmering</li><li>Algoritmevalg</li></ul></div>
+      <div class="tt tool"><span class="label">Værktøjer</span><ul><li>IDE (Visual Studio)</li><li>Git og GitHub</li><li>Profiler</li><li>Statisk analyse</li><li>CI (GitHub Actions)</li></ul></div></article>
+
+    <article class="st"><span class="label ch">Kap. 13</span><h3>Test</h3><p class="why">Virker systemet, og gør det det rigtige?</p>
+      <div class="tt"><span class="label">Teknikker</span><ul><li>Unit-, integrations-, regressions-, system- og accepttest</li><li>Black/white/gray-box</li><li>TDD</li><li>Code coverage</li><li>Fejlestimering</li></ul></div>
+      <div class="tt tool"><span class="label">Værktøjer</span><ul><li>Testframework (MSTest/xUnit)</li><li>Automatiserede tests</li><li>Bug tracker</li></ul></div></article>
+
+    <article class="st"><span class="label ch">Kap. 14</span><h3>Udrulning</h3><p class="why">Systemet sættes i drift hos brugerne.</p>
+      <div class="tt"><span class="label">Teknikker</span><ul><li>Udrulningsplan</li><li>Cutover: staged, gradual, inkrementel, parallel</li><li>Rollback-plan</li><li>Brugertræning</li></ul></div>
+      <div class="tt tool"><span class="label">Værktøjer</span><ul><li>Deployment-pipeline</li><li>Hosting/cloud</li><li>Tjekliste</li></ul></div></article>
+
+    <article class="st"><span class="label ch">Kap. 16</span><h3>Vedligeholdelse</h3><p class="why">Systemet holdes kørende og forbedres.</p>
+      <div class="tt"><span class="label">Teknikker</span><ul><li>Perfektiv (50 %)</li><li>Adaptiv (25 %)</li><li>Korrektiv (20 %)</li><li>Præventiv (5 %)</li><li>Refaktorering</li></ul></div>
+      <div class="tt tool"><span class="label">Værktøjer</span><ul><li>Issue tracker</li><li>Versionsstyring</li><li>Fejlrapporter</li></ul></div></article>
+
+    <article class="st"><span class="label ch">Kap. 1, 15</span><h3>Afslutning</h3><p class="why">Hvad lærte vi, og hvordan gør vi det bedre?</p>
+      <div class="tt"><span class="label">Teknikker</span><ul><li>Erfaringsopsamling</li><li>Defektanalyse</li><li>Metrics</li><li>Rodårsagsanalyse</li><li>Retrospektiv</li></ul></div>
+      <div class="tt tool"><span class="label">Værktøjer</span><ul><li>Ishikawa (fiskeben)</li><li>Metrics-oversigt</li><li>Rapport</li></ul></div></article>
+  </div>
+</section>
+
+<!-- 4. Projektstyring -->
+<section>
+  <div class="sechead"><span class="label">Tværgående veje</span><h2>Projektstyring binder ruten sammen</h2></div>
+  <div class="cross">
+    <div class="road"><span class="label">Kap. 4 · Planlægning</span><h3>Plan og tid</h3><p>Opgaver opdeles, afhængigheder findes, og tiden estimeres.</p>
+      <div class="tt tool"><ul><li>PERT-diagram</li><li>Kritisk vej</li><li>Gantt-kort</li><li>Estimering</li></ul></div></div>
+    <div class="road"><span class="label">Kap. 4 · Risiko</span><h3>Risikostyring</h3><p>Risici identificeres og vurderes, og der planlægges modtræk, før de rammer.</p>
+      <div class="tt tool"><ul><li>Risikoliste</li><li>Sandsynlighed × konsekvens</li><li>Buffer i planen</li></ul></div></div>
+    <div class="road"><span class="label">Kap. 3 · Team</span><h3>Team og roller</h3><p>Hvem gør hvad, og hvordan samarbejder teamet med kunden.</p>
+      <div class="tt tool"><ul><li>Projektleder</li><li>Product owner</li><li>Scrum master</li><li>Interessentanalyse</li></ul></div></div>
+    <div class="road"><span class="label">Agil styring</span><h3>Opfølgning i sprints</h3><p>Fremdrift følges løbende og planen justeres efter feedback.</p>
+      <div class="tt tool"><ul><li>Sprintplanlægning</li><li>Daily stand-up</li><li>Burndown chart</li><li>Kanban-board</li></ul></div></div>
+    <div class="road"><span class="label">Kap. 2 · Dokumentation</span><h3>Dokumenthåndtering</h3><p>Fælles, versioneret dokumentation. Nok til formålet, ikke mere (JBGE).</p>
+      <div class="tt tool"><ul><li>Versionsstyring</li><li>Projektmail/wiki</li><li>Mødereferater</li></ul></div></div>
+  </div>
+</section>
+
+<!-- 5. Procesmodellerne på ruten -->
+<section>
+  <div class="sechead"><span class="label">Stephens del II · kap. 17–19</span><h2>Sådan bevæger procesmodellerne sig gennem ruten</h2></div>
+  <div class="tracks">
+    <table>
+      <thead><tr><th>Procesmodel</th><th>Krav · HLD · LLD · Udv · Test · Udrul · Vedl · Afsl</th><th>Kendetegn</th></tr></thead>
+      <tbody>
+        <tr><td><b>Vandfald</b><span>Prædiktiv</span></td>
+          <td><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></td>
+          <td>Én gennemgang i fast rækkefølge. Kræver stabile krav.</td></tr>
+        <tr><td><b>V-model</b><span>Prædiktiv</span></td>
+          <td><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></td>
+          <td>Som vandfald, men hvert designniveau har et tilhørende testniveau.</td></tr>
+        <tr><td><b>Inkrementelt vandfald</b><span>Prædiktiv</span></td>
+          <td><div class="bars"><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="bar"><i class="on2"></i><i class="on2"></i><i class="on2"></i><i class="on2"></i><i class="on2"></i><i class="on2"></i><i class="on2"></i><i class="on2"></i></div></div></td>
+          <td>Flere små vandfald, der hver leverer en del af systemet.</td></tr>
+        <tr><td><b>Spiral / Unified Process</b><span>Iterativ</span></td>
+          <td><div class="bars"><div class="bar"><i class="on"></i><i class="on"></i><i class="on3"></i><i class="on3"></i><i class="on3"></i><i></i><i></i><i></i></div><div class="bar"><i class="on2"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on3"></i><i></i><i></i></div><div class="bar"><i class="on3"></i><i class="on3"></i><i class="on2"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div></td>
+          <td>Gentagne runder. Vægten flytter sig fra krav og design mod udvikling og drift. Risikodrevet.</td></tr>
+        <tr><td><b>Prototyping / RAD</b><span>Adaptiv</span></td>
+          <td><div class="bars"><div class="bar"><i class="on"></i><i class="on2"></i><i></i><i class="on"></i><i class="on2"></i><i></i><i></i><i></i></div><div class="bar"><i class="on"></i><i class="on2"></i><i></i><i class="on"></i><i class="on2"></i><i></i><i></i><i></i></div><div class="bar"><i class="on2"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div></td>
+          <td>Hurtige prototyper afklarer krav med brugerne, før det endelige system bygges.</td></tr>
+        <tr><td><b>Scrum / XP / Kanban</b><span>Agil</span></td>
+          <td><div class="bars"><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on3"></i><i class="on"></i></div><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on3"></i><i class="on"></i></div><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on3"></i><i class="on"></i></div></div></td>
+          <td>Alle fokusområder i hver sprint. Afslutning sker som retrospektiv efter hver sprint.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Hver linje er et gennemløb. Mørk farve betyder hovedfokus, lys farve betyder mindre fokus i det gennemløb. Diagrammet er en forenkling.</p>
+</section>
+
+<footer>Bygget på Rod Stephens, <i>Beginning Software Engineering</i> (2. udg.), del I–II, samt studieordningens mål for Systemudvikling 2: situationsbestemt valg af procesmodel og systemudviklingsmetode, projektplaner og kvalitet i produkt og proces.</footer>
+</div>
+
+</body></html>

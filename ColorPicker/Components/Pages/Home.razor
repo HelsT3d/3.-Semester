@@ -1,0 +1,25 @@
+﻿@page "/"
+@rendermode InteractiveServer
+@using ColorPicker.Components.Shared
+
+
+
+<div style="background-color:@BackgroundColor">
+    <PageTitle>Home</PageTitle>
+    <ColorPickerHex OnColorChanged="OnColorChangedHandler"></ColorPickerHex>
+
+</div>
+<CascadingValue Value="@BackgroundColor">
+  <ChildA></ChildA>
+  <ChildB></ChildB>
+  <ChildC></ChildC>
+</CascadingValue>
+@code {
+  
+    public string? BackgroundColor;
+
+    public void OnColorChangedHandler(string hexColor)
+    {
+        BackgroundColor = hexColor;
+    }
+}

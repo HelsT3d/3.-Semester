@@ -1,0 +1,20 @@
+﻿@page "/"
+@rendermode InteractiveServer
+@using TextCounter.Components.Shared
+
+<PageTitle>Home</PageTitle>
+<Text OnUpdatedDescriptionCount="OnUpdatedDescriptionHandler"></Text>
+<div>
+    <h5>Letter Count: @TextLength</h5>
+</div>
+@code{
+
+    public int TextLength{ get; set; }
+
+
+
+    public void OnUpdatedDescriptionHandler(string desc)
+    {
+        TextLength = desc.Length;
+    }
+}

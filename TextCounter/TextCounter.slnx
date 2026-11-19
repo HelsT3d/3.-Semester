@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../ColorPicker/ColorPicker.csproj" />
+  <Project Path="TextCounter.csproj" />
+</Solution>

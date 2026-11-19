@@ -1,0 +1,19 @@
+﻿<h3>Text</h3>
+<textarea @bind="Description" @bind:event="oninput" @bind:after="AddDescriptionCount">
+
+</textarea>
+
+@code {
+
+
+    public string Description = "";
+    [CascadingParameter]
+    public EventCallback<string> OnUpdatedDescriptionCount { get; set; }
+
+    public async Task AddDescriptionCount()
+    {
+     
+        await OnUpdatedDescriptionCount.InvokeAsync(Description);
+    }
+
+}

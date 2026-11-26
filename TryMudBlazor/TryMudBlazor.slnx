@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../ChatAppWithSignalR/ChatAppWithSignalR.csproj" />
+  <Project Path="TryMudBlazor.csproj" />
+</Solution>

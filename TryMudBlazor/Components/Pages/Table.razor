@@ -1,0 +1,74 @@
+﻿@page "/Table"
+
+
+<h3>Table</h3>
+<MudTable T="Product" Items="@Products">
+    <HeaderContent>
+        <MudTh>Navn</MudTh>
+        <MudTh>Kategori</MudTh>
+        <MudTh>Pris</MudTh>
+        <MudTh>På lager?</MudTh>
+    </HeaderContent>
+    <RowTemplate>
+        <MudTd DataLabel="Navn">@context.Name</MudTd>
+        <MudTd DataLabel="Kategori">@context.Category</MudTd>
+        <MudTd DataLabel="Pris">@context.Price</MudTd>
+        <MudTd DataLabel="På lager?">@context.InStock</MudTd>
+    </RowTemplate>
+
+</MudTable>
+
+<br />
+<br />
+<br />
+
+<MudChart T="double" ChartType="ChartType.Bar" ChartSeries="@_series" ChartLabels="@_xAxisLabels"
+          ChartOptions="@_options" Width="100%" Height="350px" />
+
+
+
+
+
+
+
+
+
+@code {
+
+    private readonly BarChartOptions _options = new() { ShowValues = true };
+
+    private readonly List<ChartSeries<double>> _series =
+   [
+       new() { Name = "NBA", Data = new double[] { 210.2 } },
+        new() { Name = "WWE", Data = new double[] { 175.0 } },
+        new() { Name = "LaLiga", Data = new double[] { 136.4 } },
+        new() { Name = "EPL", Data = new double[] { 131.7 } },
+        new() { Name = "UFC", Data = new double[] { 87.3} },
+        new() { Name = "NFL", Data = new double[] { 83.0 } },
+        new() { Name = "ICC", Data = new double[] { 66.3 } },
+        new() { Name = "IOC", Data = new double[] { 46.2} },
+        new() { Name = "Formula 1", Data = new double[] {42.5 } },
+    ];
+
+    private readonly string[] _xAxisLabels = { "Followers"};
+
+
+
+    public class Product
+    {
+        public int Price { get; set; } 
+        public string Category { get; set; } ="";
+        public string Name { get; set; } = "";
+        public string InStock { get; set; } = "";
+    }
+
+
+    public List<Product> Products = new List<Product>
+    {
+        new Product { Name = "Laptop",     Category = "Elektronik", Price = 7999, InStock = "Ja" },
+        new Product { Name = "Headphones", Category = "Elektronik", Price = 999,  InStock = "Nej" },
+        new Product { Name = "Rygsæk",     Category = "Udstyr",     Price = 399,  InStock = "Ja" },
+        new Product { Name = "Kaffekrus",  Category = "Tilbehør",   Price = 129,  InStock = "Nej" }
+    };
+
+}
